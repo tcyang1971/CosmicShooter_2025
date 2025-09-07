@@ -58,4 +58,14 @@ class GameViewModel : ViewModel() {
             }
         }
     }
+
+    //處理觸控射擊
+    fun onTouch(x: Int, y: Int) {
+        //如果命中，加1分，憤怒鳥重新出現
+        if (bird.handleTouch(x, y)) {
+            score++
+            bird.Reset()
+        }
+    }
+
 }

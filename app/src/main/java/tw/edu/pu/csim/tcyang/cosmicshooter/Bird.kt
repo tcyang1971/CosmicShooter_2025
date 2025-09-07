@@ -27,4 +27,12 @@ class Bird(val screenWidth:Int, val screenHeight:Int,
         no++
         if (no > 3) {no = 0}
     }
+
+    // 判斷觸控點，是否落在憤怒鳥圖片內
+    fun handleTouch(touchX: Int, touchY: Int) : Boolean{
+        val isHit = touchX >= x && touchX <= x + birdWidth
+                && touchY >= y && touchY <= y + birdHeight
+        return (isHit)
+    }
+
 }

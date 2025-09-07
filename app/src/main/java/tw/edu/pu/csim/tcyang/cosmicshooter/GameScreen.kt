@@ -17,9 +17,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -42,9 +45,23 @@ fun GameScreen() {
     val backgroundX1 = gameViewModel.backgroundX1
     val backgroundX2 = gameViewModel.backgroundX2
 
+    // 取得憤怒鳥圖片實際大小birdBitmap.width 及 birdBitmap.height
+    val context = LocalContext.current
+    val birdBitmap =
+        ImageBitmap.imageResource(context.resources, R.drawable.bird0)
+
+    val birdX = gameViewModel.birdX
+    val birdY = gameViewModel.birdY
+    val birdNo = gameViewModel.birdNo
+    val birdPictures = listOf(R.drawable.bird0,
+        R.drawable.bird1, R.drawable.bird2, R.drawable.bird3)
+
+
     LaunchedEffect(Unit) {
         //第一次載入時，進行物件初始化
-        gameViewModel.initObject(screenWidthPx)
+        gameViewModel.initObject(screenWidthPx, screenHeightPx,
+            birdBitmap.width, birdBitmap.height)
+
     }
 
     Image(
@@ -65,9 +82,9 @@ fun GameScreen() {
 
     Box( modifier = Modifier.fillMaxSize() ){
         Image(
-            painter = painterResource(R.drawable.bird0),
+            painter = painterResource(birdPictures[birdNo]),
             contentDescription = "憤怒鳥",
-            modifier = Modifier.offset { IntOffset(1000, 400) }
+            modifier = Modifier.offset { IntOffset(birdX, birdY) }
         )
 
         Row(

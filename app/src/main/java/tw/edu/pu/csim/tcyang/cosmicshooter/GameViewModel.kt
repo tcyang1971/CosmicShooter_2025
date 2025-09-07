@@ -20,22 +20,41 @@ class GameViewModel : ViewModel() {
     var backgroundX2 by mutableStateOf(0)
         private set
 
+    //憤怒鳥
+    lateinit var bird: Bird
+    var birdX by mutableStateOf(0)
+        private set
+    var birdY by mutableStateOf(0)
+        private set
+    var birdNo by mutableStateOf(0)
+        private set
+
+
     // 初始化物件的方法
-    fun initObject(screenWidth: Int) {
+    fun initObject(screenWidth: Int, screenHeight: Int,
+                   birdWidth:Int, birdHeight:Int) {
         background = Background(screenWidth)
+        bird = Bird(screenWidth, screenHeight, birdWidth, birdHeight)
     }
+
 
 
     init {
         viewModelScope.launch {
             while (true) {
                 delay(40L)  //每0.04秒
-                score++  // 分數加 1
+                //score++  // 分數加 1
 
                 //背景向左捲動，2張背景圖取得新的x軸座標
                 background.Roll()
                 backgroundX1 = background.x1
                 backgroundX2 = background.x2
+
+                //憤怒鳥飛行
+                bird.Fly()
+                birdX = bird.x
+                birdY = bird.y
+                birdNo = bird.no
             }
         }
     }
